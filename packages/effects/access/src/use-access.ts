@@ -26,12 +26,24 @@ function useAccess() {
    * @description: Determine whether there is permission，The permission code is judged by the user's permission code
    * @param codes
    */
-  function hasAccessByCodes(codes: string[]) {
-    const userCodesSet = new Set(accessStore.accessCodes);
+  // function hasAccessByCodes(codes: string[]) {
+  //   const userCodesSet = new Set(accessStore.accessCodes);
 
-    const intersection = codes.filter((item) => userCodesSet.has(item));
-    return intersection.length > 0;
-  }
+  //   const intersection = codes.filter((item) => userCodesSet.has(item));
+  //   return intersection.length > 0;
+  // }
+
+  function hasAccessByCodes(codes: string[]) {
+  // 确保 accessCodes 是数组
+  const userCodes = Array.isArray(accessStore.accessCodes)
+    ? accessStore.accessCodes
+    : [];
+
+  const userCodesSet = new Set(userCodes);
+
+  const intersection = codes.filter((item) => userCodesSet.has(item));
+  return intersection.length > 0;
+}
 
   async function toggleAccessMode() {
     updatePreferences({
